@@ -1,0 +1,64 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>OsuReplayTourney</AssemblyName>
+    <RootNamespace>OsuReplayTourney</RootNamespace>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <OsuLazerDir>$(LOCALAPPDATA)\osulazer\current</OsuLazerDir>
+    <NoWarn>CS8618;CS8604;CS8602</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="osu.Framework">
+      <HintPath>$(OsuLazerDir)\osu.Framework.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="osu.Game">
+      <HintPath>$(OsuLazerDir)\osu.Game.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="osu.Game.Tournament">
+      <HintPath>$(OsuLazerDir)\osu.Game.Tournament.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="osu.Game.Resources">
+      <HintPath>$(OsuLazerDir)\osu.Game.Resources.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="osu.Game.Rulesets.Osu">
+      <HintPath>$(OsuLazerDir)\osu.Game.Rulesets.Osu.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="osu.Game.Rulesets.Mania">
+      <HintPath>$(OsuLazerDir)\osu.Game.Rulesets.Mania.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="osuTK">
+      <HintPath>$(OsuLazerDir)\osuTK.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>$(OsuLazerDir)\Newtonsoft.Json.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Realm">
+      <HintPath>$(OsuLazerDir)\Realm.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="JetBrains.Annotations">
+      <HintPath>$(OsuLazerDir)\JetBrains.Annotations.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="SharpCompress">
+      <HintPath>$(OsuLazerDir)\SharpCompress.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="SixLabors.ImageSharp">
+      <HintPath>$(OsuLazerDir)\SixLabors.ImageSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+</Project>
