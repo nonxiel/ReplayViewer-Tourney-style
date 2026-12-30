@@ -64,8 +64,8 @@ Grab the latest build from **GitHub Releases** (no `.NET 10 SDK` required — on
 Requires **[.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)** (and [Inno Setup 6](https://jrsoftware.org/isinfo.php) if building the installer `.exe`).
 
 ```powershell
-git clone https://github.com/<your-username>/<your-repo>.git
-cd <your-repo>
+git clone https://github.com/nonxiel/ReplayViewer-Tourney-style.git
+cd ReplayViewer-Tourney-style
 dotnet build OsuReplayTourney.csproj -c Release
 .\launch.bat
 ```
@@ -94,12 +94,6 @@ If your osu!(lazer) is installed in a custom directory, set the `OSU_LAZER_DIR` 
 | `G` | Open **Gameplay** |
 
 Drag and drop `.osr` replay files or `.osu` beatmaps directly onto the window to load them.
-
----
-
-## Optional: Hosting Your Own osu! API v2 OAuth Proxy
-
-The desktop app uses a tiny **Cloudflare Worker** (`oauth-proxy/`) to keep `OSU_CLIENT_SECRET` off the client binary. See [oauth-proxy/README.md](oauth-proxy/README.md) for the 4-step deployment guide.
 
 ---
 
