@@ -187,13 +187,15 @@ public partial class ReplayTourneyGame : OsuGameBase
             library.Config.ThemeColorHex = "#1C1D22";
             library.Config.UseMapBackground = false;
             library.Config.BackgroundDimPercent = 80;
+            library.Config.SkinName = TourneyClientConfig.DefaultBundledSkinKey;
             ApplyAppearance();
 
             var detected = StableLibrary.DetectInstallations();
             if (detected.Count == 0) { Log("FAIL: no install"); Host.Exit(); return; }
             library.LoadInstall(detected[0].Path, save: false);
+            library.Config.SkinName = TourneyClientConfig.DefaultBundledSkinKey;
 
-            currentSkin = BuildSkinForKey(library.Config.SkinName);
+            currentSkin = BuildSkinForKey(TourneyClientConfig.DefaultBundledSkinKey);
             gameplayView.SetSkin(currentSkin);
             skinsView.RebuildList();
             replaysView.RebuildGroups();
@@ -529,7 +531,13 @@ public partial class ReplayTourneyGame : OsuGameBase
         ISkin? skin = null;
         try
         {
-            if (key == "__lazer_default__") skin = new ArgonSkin(SkinManager);
+            if (key == TourneyClientConfig.DefaultBundledSkinKey)
+            {
+                var bundled = library.Skins.FirstOrDefault(s => s.Key == TourneyClientConfig.DefaultBundledSkinKey);
+                if (bundled != null && Directory.Exists(bundled.FolderPath))
+                    skin = new FolderLegacySkin(bundled.FolderPath, bundled.DisplayName, SkinManager);
+            }
+            else if (key == "__lazer_default__") skin = new ArgonSkin(SkinManager);
             else if (key == "__lazer_triangles__") skin = new TrianglesSkin(SkinManager);
             else if (key == "__lazer_classic__") skin = new DefaultLegacySkin(SkinManager);
             else

@@ -1047,7 +1047,7 @@ public partial class SetupView : CompositeDrawable
     }
 
     private string GetActiveSkinDisplay()
-        => library.Skins.FirstOrDefault(s => s.Key == library.Config.SkinName)?.DisplayName ?? "osu!(lazer) Argon (Built-in)";
+        => library.Skins.FirstOrDefault(s => s.Key == library.Config.SkinName)?.DisplayName ?? "owc Skin Remake (Default)";
 
     private void RebuildTeamSizeButtons(OverlayColourProvider colours)
     {

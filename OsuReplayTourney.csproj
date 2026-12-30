@@ -12,6 +12,12 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Content Include="BundledSkins\**\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
     <Reference Include="osu.Framework">
       <HintPath>$(OsuLazerDir)\osu.Framework.dll</HintPath>
       <Private>false</Private>

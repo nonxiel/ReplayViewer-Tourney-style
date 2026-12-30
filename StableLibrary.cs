@@ -80,10 +80,11 @@ public static class ThemePalette
 public class TourneyClientConfig
 {
     public const string DefaultOAuthProxyUrl = "https://replayviewer-oauth-proxy.lovefromkuroe.workers.dev";
+    public const string DefaultBundledSkinKey = "__bundled_owc__";
 
     public string OsuPath { get; set; } = string.Empty;
     public List<string> ExtraReplayPaths { get; set; } = new();
-    public string SkinName { get; set; } = "__lazer_default__";
+    public string SkinName { get; set; } = DefaultBundledSkinKey;
     public ScoringMode ScoringMode { get; set; } = ScoringMode.Standardised;
     public int TeamSize { get; set; } = 2;
     public string TournamentTitle { get; set; } = "REPLAY VIEWER";
@@ -259,13 +260,12 @@ public class StableLibrary
         // Scan skins
         Skins = ScanSkins(info.SkinsDir);
 
-        // Auto-select user's active stable skin on first setup!
-        if ((string.IsNullOrWhiteSpace(Config.SkinName) || Config.SkinName == "__lazer_default__")
-            && !string.IsNullOrWhiteSpace(info.ActiveSkinFromCfg))
+        // Default to bundled owc Skin Remake when no skin is saved yet
+        if (string.IsNullOrWhiteSpace(Config.SkinName))
         {
-            var match = Skins.FirstOrDefault(s => !s.IsBuiltIn && s.Key.Equals(info.ActiveSkinFromCfg, StringComparison.OrdinalIgnoreCase));
-            if (match != null)
-                Config.SkinName = match.Key;
+            Config.SkinName = Skins.Any(s => s.Key == TourneyClientConfig.DefaultBundledSkinKey)
+                ? TourneyClientConfig.DefaultBundledSkinKey
+                : "__lazer_default__";
         }
 
         RefreshReplays();
@@ -678,12 +678,26 @@ public class StableLibrary
         };
     }
 
-    private static List<SkinEntry> BuildDefaultSkinsList() => new()
+    private static List<SkinEntry> BuildDefaultSkinsList()
     {
-        new SkinEntry { Key = "__lazer_default__", DisplayName = "osu!(lazer) Argon (Built-in)", IsBuiltIn = true, HasMania = true },
-        new SkinEntry { Key = "__lazer_triangles__", DisplayName = "osu!(lazer) Triangles (Built-in)", IsBuiltIn = true, HasMania = true },
-        new SkinEntry { Key = "__lazer_classic__", DisplayName = "osu!classic (Built-in)", IsBuiltIn = true, HasMania = true },
-    };
+        var list = new List<SkinEntry>();
+        string bundledOwc = Path.Combine(AppContext.BaseDirectory, "BundledSkins", "owc Skin Remake");
+        if (Directory.Exists(bundledOwc) && File.Exists(Path.Combine(bundledOwc, "skin.ini")))
+        {
+            list.Add(new SkinEntry
+            {
+                Key = TourneyClientConfig.DefaultBundledSkinKey,
+                DisplayName = "owc Skin Remake (Default)",
+                FolderPath = bundledOwc,
+                IsBuiltIn = true,
+                HasMania = false,
+            });
+        }
+        list.Add(new SkinEntry { Key = "__lazer_default__", DisplayName = "osu!(lazer) Argon (Built-in)", IsBuiltIn = true, HasMania = true });
+        list.Add(new SkinEntry { Key = "__lazer_triangles__", DisplayName = "osu!(lazer) Triangles (Built-in)", IsBuiltIn = true, HasMania = true });
+        list.Add(new SkinEntry { Key = "__lazer_classic__", DisplayName = "osu!classic (Built-in)", IsBuiltIn = true, HasMania = true });
+        return list;
+    }
 
     private static List<SkinEntry> ScanSkins(string skinsDir)
     {

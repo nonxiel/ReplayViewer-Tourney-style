@@ -29,8 +29,8 @@ A native **.NET 10** desktop replay viewer built directly on top of your local *
 
 Grab the latest build from **GitHub Releases** (no `.NET 10 SDK` required — only [osu!(lazer)](https://github.com/ppy/osu/releases) installed locally):
 
-- **Installer:** `ReplayViewer-Setup-win-x64.exe` (~26.6 MB) — installs ReplayViewer with Start Menu / optional Desktop shortcut.
-- **Portable:** `ReplayViewer-portable-win-x64.zip` (~34.5 MB) — extract anywhere and run `OsuReplayTourney.exe`.
+- **Installer:** `ReplayViewer-Setup-win-x64.exe` (~29.9 MB) — installs ReplayViewer with Start Menu / optional Desktop shortcut.
+- **Portable:** `ReplayViewer-portable-win-x64.zip` (~38.6 MB) — extract anywhere and run `OsuReplayTourney.exe`.
 
 ---
 
@@ -43,7 +43,7 @@ Grab the latest build from **GitHub Releases** (no `.NET 10 SDK` required — on
 - **Broadcast-Style Player Names & Miss Flash:** Bottom-right slanted **Torus Bold** player names with smooth scale-up and red flash on miss.
 - **Uniform Cursor Sizes:** Automatically disables per-click cursor expansion (`CursorExpand`) and `AutoCursorSize` so every player's cursor stays identical in size across all tiles and mods.
 - **Match Results Screen:** Automatically opens when the beatmap finishes (and toggleable anytime from the Control Panel), showing the winner banner, score diff, avatars, grades (`SS`–`D`), accuracy, max combo, and full judgement breakdowns.
-- **Live Skin Hot-Swapping:** Supports built-in osu!(lazer) skins (**Argon**, **Triangles**, **Classic**) plus all installed skins in `<osuPath>\Skins`.
+- **Live Skin Hot-Swapping:** Ships with **owc Skin Remake** (by R1gel) as the default bundled skin, plus built-in osu!(lazer) skins (**Argon**, **Triangles**, **Classic**) and all installed skins in `<osuPath>\Skins`.
 - **Multiple Replay Folders & Live Refresh:** Add extra `.osr` folders with **`+ Add Replay Folder`** / **`+ Folder`** and refresh asynchronously without restarting the app.
 - **Themes, Map BG & Dim Control:** Switch between 8 color presets or any custom `#RRGGBB` hex, toggle **Use Map BG** behind the stage, and adjust **Background Dim (0%–100%)** live across both the backdrop and every playfield.
 - **OBS Stream Only Mode:** Press **`F`** to hide side panels for clean broadcast capture.
